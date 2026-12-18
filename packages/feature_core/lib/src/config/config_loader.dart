@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -76,13 +77,15 @@ class ConfigLoader {
       ..writeln('# https://github.com/greelogix/flutter_ui_kit')
       ..writeln()
       ..writeln('project:')
-      ..writeln('  architecture: ${config.architecture}')
-      ..writeln('  state_management: ${config.stateManagement}')
-      ..writeln('  navigation: ${config.navigation}')
-      ..writeln('  dependency_injection: ${config.dependencyInjection}')
+      ..writeln('  architecture: ${jsonEncode(config.architecture)}')
+      ..writeln('  state_management: ${jsonEncode(config.stateManagement)}')
+      ..writeln('  navigation: ${jsonEncode(config.navigation)}')
+      ..writeln(
+        '  dependency_injection: ${jsonEncode(config.dependencyInjection)}',
+      )
       ..writeln()
       ..writeln('paths:')
-      ..writeln('  features: ${config.featuresPath}')
+      ..writeln('  features: ${jsonEncode(config.featuresPath)}')
       ..writeln()
       ..writeln('generation:')
       ..writeln('  tests: ${config.generateTests}')
