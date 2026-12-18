@@ -62,6 +62,20 @@ void main() {
     expect(result.warnings, contains(contains(path)));
   });
 
+  test('config preserves YAML-sensitive paths and string values', () {
+    final loader = ConfigLoader(projectRoot: projectRoot);
+    final config = FeatureKitConfig.defaults().copyWith(
+      featuresPath: 'lib/features #2',
+      navigation: 'null',
+      dependencyInjection: 'custom: local',
+    );
+    loader.write(config);
+    final saved = loader.load();
+    expect(saved.featuresPath, config.featuresPath);
+    expect(saved.navigation, config.navigation);
+    expect(saved.dependencyInjection, config.dependencyInjection);
+  });
+
   test('creates feature_first structure', () {
     final config = ConfigLoader(projectRoot: projectRoot).load();
     final result = generator.createFeature(
