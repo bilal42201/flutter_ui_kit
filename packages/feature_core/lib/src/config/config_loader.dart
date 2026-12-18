@@ -63,9 +63,9 @@ class ConfigLoader {
       navigation: _string(project['navigation'], 'manual'),
       dependencyInjection: _string(project['dependency_injection'], 'none'),
       featuresPath: _string(paths['features'], 'lib/features'),
-      generateTests: _bool(generation['tests'], true),
-      generateExports: _bool(generation['exports'], true),
-      generateDocumentation: _bool(generation['documentation'], true),
+      generateTests: _generationFlag(generation, 'tests'),
+      generateExports: _generationFlag(generation, 'exports'),
+      generateDocumentation: _generationFlag(generation, 'documentation'),
       customTemplatePath: customPath,
     );
   }
@@ -109,13 +109,16 @@ class ConfigLoader {
     return value.toString();
   }
 
-  static bool _bool(Object? value, bool fallback) {
-    if (value == null) {
-      return fallback;
+  static bool _generationFlag(YamlMap generation, String key) {
+    if (!generation.containsKey(key)) {
+      return true;
     }
+    final value = generation[key];
     if (value is bool) {
       return value;
     }
-    return fallback;
+    throw FeatureKitException(
+      'Expected true or false for generation.$key in $configFileName.',
+    );
   }
 }
