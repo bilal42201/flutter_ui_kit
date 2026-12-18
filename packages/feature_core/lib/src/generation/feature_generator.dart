@@ -113,6 +113,8 @@ class FeatureGenerator {
           featureRoot: featureRoot,
           variables: variables,
           adapter: adapter,
+          skipped: skipped,
+          warnings: warnings,
         ),
       );
     }
@@ -363,6 +365,8 @@ class FeatureGenerator {
     required Directory featureRoot,
     required Map<String, String> variables,
     required StateManagementAdapter adapter,
+    required List<String> skipped,
+    required List<String> warnings,
   }) {
     final created = <String>[];
     final testDir = Directory(
@@ -377,6 +381,11 @@ class FeatureGenerator {
     final testFiles = adapter.testTemplates(variables);
     for (final test in testFiles) {
       final file = File(p.join(testDir.path, test.fileName));
+      if (file.existsSync()) {
+        skipped.add(file.path);
+        warnings.add('Preserved existing test: ${file.path}');
+        continue;
+      }
       var content = test.content;
       if (file.path.endsWith('.dart')) {
         content = _formatter.format(content);
