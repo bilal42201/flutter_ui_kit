@@ -39,6 +39,29 @@ void main() {
     Directory(projectRoot).deleteSync(recursive: true);
   });
 
+  test('preserves tests left behind when a feature is recreated', () {
+    final path = p.join(
+      projectRoot,
+      'test/lib/features/profile/profile_repository_test.dart',
+    );
+    final existing = File(path)..createSync(recursive: true);
+    existing.writeAsStringSync('// Handwritten regression coverage.');
+
+    final result = generator.createFeature(
+      GenerationContext(
+        projectRoot: projectRoot,
+        config: FeatureKitConfig.defaults(),
+        featureName: 'profile',
+        packageName: 'demo',
+      ),
+    );
+
+    expect(existing.readAsStringSync(), '// Handwritten regression coverage.');
+    expect(result.skippedPaths, contains(path));
+    expect(result.createdPaths, isNot(contains(path)));
+    expect(result.warnings, contains(contains(path)));
+  });
+
   test('creates feature_first structure', () {
     final config = ConfigLoader(projectRoot: projectRoot).load();
     final result = generator.createFeature(
