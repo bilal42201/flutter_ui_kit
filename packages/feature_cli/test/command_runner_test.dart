@@ -59,6 +59,19 @@ void main() {
       expect(await runner.run(['doctor']), 1);
     },
   );
+  test(
+    'doctor rejects malformed generation flags but allows defaults',
+    () async {
+      final config = File('${project.path}/featurekit.yaml');
+      for (final key in ['tests', 'exports', 'documentation']) {
+        config.writeAsStringSync('generation:\n  $key: flase\n');
+        expect(await runner.run(['doctor']), 1, reason: key);
+      }
+      config.writeAsStringSync('generation:\n  tests: false\n');
+      expect(await runner.run(['doctor']), 0);
+    },
+  );
+
   test('returns usage status for missing arguments', () async {
     expect(await runner.run(['create']), 64);
     expect(await runner.run(['add', 'model', 'account']), 64);
