@@ -1,6 +1,6 @@
 name: flutter_feature_kit_core
 description: Core configuration, template engine, and feature generation for Flutter Feature Kit.
-version: 0.2.1
+version: 0.2.2
 homepage: https://github.com/greelogix/flutter_ui_kit
 repository: https://github.com/greelogix/flutter_ui_kit/tree/main/packages/feature_core
 issue_tracker: https://github.com/greelogix/flutter_ui_kit/issues
